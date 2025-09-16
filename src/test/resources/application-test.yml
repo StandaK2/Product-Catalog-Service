@@ -1,0 +1,30 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/product_catalog_test_db
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_TEST_USERNAME:postgres}
+    password: ${DB_TEST_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: false
+
+logging:
+  level:
+    com.albert.catalog: DEBUG
+    org.testcontainers: INFO
+
+albert:
+  catalog:
+    api:
+      base-url: http://localhost:8080
+    security:
+      basic-auth:
+        username: testuser
+        password: testpass

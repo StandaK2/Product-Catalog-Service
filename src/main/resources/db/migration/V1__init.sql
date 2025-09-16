@@ -1,0 +1,2 @@
+-- Initial database setup for Product Catalog Service
+-- This migration will be populated after creating the Product entity

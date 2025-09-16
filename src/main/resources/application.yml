@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/product_catalog_db}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+
+albert:
+  catalog:
+    api:
+      base-url: ${CATALOG_API_BASE_URL:http://localhost:8080}
+    security:
+      basic-auth:
+        username: ${BASIC_AUTH_USERNAME:admin}
+        password: ${BASIC_AUTH_PASSWORD:admin123}
