@@ -11,14 +11,6 @@ import java.time.Instant
 import java.util.UUID
 
 @MappedSuperclass
-abstract class IdentityEntity(
-    @Id
-    @Column(updatable = false)
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    open val id: Long = -1,
-)
-
-@MappedSuperclass
 abstract class Entity(
     @Id
     @Column(updatable = false)

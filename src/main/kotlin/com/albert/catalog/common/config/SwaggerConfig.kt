@@ -41,7 +41,7 @@ class SwaggerConfig(
                 Info()
                     .title("Product Catalog API")
                     .version("1.0.0")
-                    .description("Albert Team Bootcamp - Product Catalog Service API Documentation")
+                    .description("Product Catalog Service API Documentation")
                     .contact(
                         Contact()
                             .email("info@albert.com")
@@ -57,7 +57,10 @@ class SwaggerConfig(
                 Components()
                     .addSecuritySchemes(
                         "basicAuth",
-                        SecurityScheme().type(SecurityScheme.Type.HTTP).scheme("basic").description("Basic Authentication"),
+                        SecurityScheme()
+                            .type(SecurityScheme.Type.HTTP)
+                            .scheme("basic")
+                            .description("Basic Authentication"),
                     ),
             )
     }

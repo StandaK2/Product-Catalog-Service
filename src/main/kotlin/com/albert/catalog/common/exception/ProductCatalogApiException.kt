@@ -1,17 +1,12 @@
 package com.albert.catalog.common.exception
 
 abstract class ProductCatalogApiException(
-    reason: ErrorReason,
-    message: String,
-    shouldBeLogged: Boolean = true,
-) : ApiException(
-        source = ErrorSource,
-        reason = reason,
-        message = message,
-        shouldBeLogged = shouldBeLogged,
-    )
+    errorType: ErrorType,
+    messageModifier: ((String) -> String)? = null
+) : RuntimeException() {
 
-private object ErrorSource : Source {
-    override val errorCode: ErrorCode
-        get() = ErrorCode("PRODUCT-CATALOG")
+    val errorCode: String = errorType.code
+    override val message: String = errorType.message?.let {
+        messageModifier?.invoke(it) ?: it
+    } ?: "Product Catalog API Error"
 }

@@ -59,12 +59,6 @@ class SecurityConfig(
     }
 
     @Bean
-    fun webSecurityCustomizer() =
-        WebSecurityCustomizer {
-            it.ignoring().requestMatchers("/resources/**", "/static/**")
-        }
-
-    @Bean
     fun filterChain(http: HttpSecurity): SecurityFilterChain =
         http
             .csrf { it.disable() }
@@ -73,7 +67,8 @@ class SecurityConfig(
                 it
                     .requestMatchers(API_DOCS_PATH).permitAll()
                     .requestMatchers("$ACTUATOR_PATH/health").permitAll()
-                    .requestMatchers("/api/**").authenticated() // Require authentication for API endpoints
+                    .requestMatchers("/admin/**", "/static/**", "/resources/**").permitAll()
+                    .requestMatchers("/api/**").authenticated()
                     .anyRequest().authenticated()
             }
             .httpBasic { }
